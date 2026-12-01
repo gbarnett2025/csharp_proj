@@ -1,0 +1,22 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Ll]ogs/
+TestResults/
+
+# NuGet packages
+*.nupkg
+*.snupkg
+packages/
+
+# Generated files
+*.cache
