@@ -1,0 +1,28 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore dependencies
+        run: dotnet restore TestProject.csproj
+      - name: Publish
+        run: dotnet publish TestProject.csproj --configuration Release --no-restore --output ./publish
+      - name: Upload application
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-application
+          path: ./publish/
+          if-no-files-found: error
