@@ -38,11 +38,13 @@ namespace TestProject
 
             }
             // get the com port name 
-            string portname = comboBox_serPort_ports.SelectedItem.ToString();
-            if (portname.Length > 1)
+            if (comboBox_serPort_ports.SelectedItem is not string portname || string.IsNullOrWhiteSpace(portname))
             {
-                ConfigureSerialPort(portname);
+                AppendMessageToTextbox("Select a COM port first.");
+                return;
             }
+
+            ConfigureSerialPort(portname);
 
             // open the serial port 
             try
